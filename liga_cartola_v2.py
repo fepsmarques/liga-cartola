@@ -80,7 +80,7 @@ FIM_1_TURNO = 19  # 1º turno: 1..19 | 2º turno: 20..38
 MES_MANUAL = {}
 
 # Meses SEM premiação de "melhor do mês" (número do mês). 12 = dezembro.
-MESES_SEM_PREMIO = {6, 12}
+MESES_SEM_PREMIO = {1, 6, 7, 12}
 
 BASE = "https://api.cartolafc.globo.com"
 SITE = Path("docs")  # pasta publicada pelo GitHub Pages
