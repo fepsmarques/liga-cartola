@@ -24,7 +24,7 @@ import json
 import sys
 import time
 from collections import defaultdict
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
@@ -80,7 +80,7 @@ FIM_1_TURNO = 19  # 1º turno: 1..19 | 2º turno: 20..38
 MES_MANUAL = {}
 
 # Meses SEM premiação de "melhor do mês" (número do mês). 12 = dezembro.
-MESES_SEM_PREMIO = {1, 6, 7, 12}
+MESES_SEM_PREMIO = {6, 12}
 
 BASE = "https://api.cartolafc.globo.com"
 SITE = Path("docs")  # pasta publicada pelo GitHub Pages
@@ -90,6 +90,11 @@ PAUSA = 0.7
 TENTATIVAS = 3
 HEADERS = {"User-Agent": "Mozilla/5.0 (liga-cartola-script)"}
 # ----------------------------------------------------------------------
+
+
+def agora():
+    """Horário de Brasília (UTC-3) em qualquer máquina, inclusive no GitHub Actions."""
+    return datetime.now(timezone(timedelta(hours=-3)))
 
 
 def mes_premiado(m):
@@ -277,7 +282,7 @@ def gerar_html(pontos, info, ultima, meses, series, final):
     pagina = (f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">'
               f'<meta name="viewport" content="width=device-width, initial-scale=1"><title>Liga Cartola FC {ANO}</title>'
               f'<style>{CSS}</style></head><body><main><a href="../">← Todas as temporadas</a><h1>Liga Cartola FC {ANO}</h1>'
-              f'<div class="up">Rodadas 1 a {ultima} · atualizado em {datetime.now():%d/%m/%Y %H:%M}</div>'
+              f'<div class="up">Rodadas 1 a {ultima} · atualizado em {agora():%d/%m/%Y %H:%M}</div>'
               f'<div class="cards">{box}</div><nav class="tabs">{botoes}</nav>'
               + painel("geral", geral) + painel("mensal", mensal) + painel("pat", patr) + painel("evol", evol)
               + f'</main><script>{JS}</script></body></html>')
@@ -307,7 +312,7 @@ def gerar_hub():
                       f'<thead><tr><th>Mês</th><th>Vencedor</th><th>Pontos</th></tr></thead><tbody>{linhas}</tbody></table></div></details>')
     pagina = ('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">'
               '<meta name="viewport" content="width=device-width, initial-scale=1"><title>Liga Cartola FC</title>'
-              f'<style>{CSS}</style></head><body><main><h1>Liga Cartola FC</h1><div class="up">Histórico de premiações</div>'
+              f'<style>{CSS}</style></head><body><main><h1>Liga Cartola FC</h1><div class="up">Histórico de premiações · atualizado em {agora():%d/%m/%Y %H:%M}</div>'
               + "".join(blocos) + '</main></body></html>')
     (SITE / "index.html").write_text(pagina, encoding="utf-8")
 
