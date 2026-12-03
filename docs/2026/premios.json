@@ -1,0 +1,105 @@
+{
+  "ano": 2026,
+  "rodada": 38,
+  "encerrada": true,
+  "premios": [
+    {
+      "titulo": "Líder do 1º turno",
+      "pessoa": "Gutierrez Gabriel",
+      "time": "S E Litrão Gelado",
+      "valor": "1.569,86 pts"
+    },
+    {
+      "titulo": "Maior mitada do 1º turno",
+      "pessoa": "Binho Santos",
+      "time": "urubu kacador 23",
+      "valor": "142,69 pts · R13"
+    },
+    {
+      "titulo": "Líder do 2º turno",
+      "pessoa": "Lucca Gustavo",
+      "time": "Interino Efetivado FC",
+      "valor": "1.833,50 pts"
+    },
+    {
+      "titulo": "Maior mitada do 2º turno",
+      "pessoa": "Felipe Sanches",
+      "time": "PerdendoemBet",
+      "valor": "137,34 pts · R24"
+    },
+    {
+      "titulo": "Maior patrimônio (após R38)",
+      "pessoa": "Rick Basso",
+      "time": "Red Bull São-Carlense",
+      "valor": "C$ 247,13"
+    }
+  ],
+  "meses": [
+    {
+      "mes": "jan/2026",
+      "pessoa": "Jade Macedo",
+      "time": "Real De Ressaca FC",
+      "pontos": "85,61"
+    },
+    {
+      "mes": "fev/2026",
+      "pessoa": "Lucca Gustavo",
+      "time": "Interino Efetivado FC",
+      "pontos": "291,34"
+    },
+    {
+      "mes": "mar/2026",
+      "pessoa": "Daniel Franco",
+      "time": "Mult FISIO FC",
+      "pontos": "350,66"
+    },
+    {
+      "mes": "abr/2026",
+      "pessoa": "Felipe Sanches",
+      "time": "PerdendoemBet",
+      "pontos": "462,68"
+    },
+    {
+      "mes": "mai/2026",
+      "pessoa": "Pureza",
+      "time": "Arohanui",
+      "pontos": "417,95"
+    },
+    {
+      "mes": "jul/2026",
+      "pessoa": "Felipe Hassin",
+      "time": "Hassin City",
+      "pontos": "332,72"
+    },
+    {
+      "mes": "ago/2026",
+      "pessoa": "Pureza",
+      "time": "Arohanui",
+      "pontos": "399,18"
+    },
+    {
+      "mes": "set/2026",
+      "pessoa": "Jade Macedo",
+      "time": "Real De Ressaca FC",
+      "pontos": "292,95"
+    },
+    {
+      "mes": "out/2026",
+      "pessoa": "Gutierrez Gabriel",
+      "time": "S E Litrão Gelado",
+      "pontos": "520,15"
+    },
+    {
+      "mes": "nov/2026",
+      "pessoa": "Alininha",
+      "time": "RespeitaAsMina",
+      "pontos": "389,76"
+    },
+    {
+      "mes": "dez/2026",
+      "pessoa": "Lucca Gustavo",
+      "time": "Interino Efetivado FC",
+      "pontos": "110,11"
+    }
+  ]
+}
