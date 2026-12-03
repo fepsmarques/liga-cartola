@@ -322,6 +322,8 @@ def main():
     ap.add_argument("--refazer", action="store_true")
     ap.add_argument("--final", action="store_true",
                     help="considera a rodada 38 encerrada e registra o patrimônio final")
+    ap.add_argument("--auto", action="store_true",
+                    help="modo agendado: só atualiza se o mercado estiver aberto e houver novidade")
     args = ap.parse_args()
 
     st = get_json(f"{BASE}/mercado/status")
@@ -335,12 +337,33 @@ def main():
     print(f"Rodada atual: {rodada_atual} | status do mercado: {status}"
           f" | rodadas finalizadas: {ultima}" + (" | TEMPORADA ENCERRADA" if final else ""))
     if ultima < 1:
-        sys.exit("Ainda não há rodadas finalizadas.")
+        print("Ainda não há rodadas finalizadas.")
+        sys.exit(0)
 
     cache = carregar_cache()
     if args.refazer:
         # zera só as pontuações; os snapshots de patrimônio não dá para recuperar depois
         cache["rodadas"] = {}
+    # --- trava de segurança: a API parece estar em OUTRA temporada? (ex.: 2027 começou)
+    maior = max((int(r) for v in cache["rodadas"].values() for r in v), default=0)
+    if maior > ultima:
+        print(f"A API está na rodada {rodada_atual}, mas o cache já tem a rodada {maior}. "
+              "Parece outra temporada: nada foi alterado.")
+        sys.exit(0)
+
+    # --- modo automático: não faz nada com mercado fechado ou sem novidade
+    if args.auto:
+        if status != 1 and not final:
+            print("Mercado fechado (rodada em andamento). Nada a fazer.")
+            sys.exit(0)
+        em_dia = all(
+            all(str(r) in cache["rodadas"].get(chave(p), {}) for r in range(1, ultima + 1))
+            and f"apos_r{ultima}" in cache["patrimonio"].get(chave(p), {})
+            for p in PARTICIPANTES)
+        if em_dia:
+            print(f"Nada novo desde a rodada {ultima}. Nada a fazer.")
+            sys.exit(0)
+
     meses = calendario_meses()
 
     pontos = defaultdict(dict)  # apelido -> {rodada: pts}
