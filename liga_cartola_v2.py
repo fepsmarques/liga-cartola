@@ -79,6 +79,9 @@ FIM_1_TURNO = 19  # 1º turno: 1..19 | 2º turno: 20..38
 # /rodadas). Se a regra da sua liga for diferente, force aqui. Ex.: {7: "2026-05"}
 MES_MANUAL = {}
 
+# Meses SEM premiação de "melhor do mês" (número do mês). 12 = dezembro.
+MESES_SEM_PREMIO = {6, 12}
+
 BASE = "https://api.cartolafc.globo.com"
 SITE = Path("docs")  # pasta publicada pelo GitHub Pages
 CACHE = Path(f"cache_liga_{ANO}.json")
@@ -87,6 +90,11 @@ PAUSA = 0.7
 TENTATIVAS = 3
 HEADERS = {"User-Agent": "Mozilla/5.0 (liga-cartola-script)"}
 # ----------------------------------------------------------------------
+
+
+def mes_premiado(m):
+    """False para os meses listados em MESES_SEM_PREMIO (m no formato 'AAAA-MM')."""
+    return not (m[5:7].isdigit() and int(m[5:7]) in MESES_SEM_PREMIO)
 
 
 def get_json(url):
@@ -200,7 +208,9 @@ def gerar_html(pontos, info, ultima, meses, series, final):
     # ---- aba Mensal
     por_mes = {}
     for r in range(1, ultima + 1):
-        por_mes.setdefault(meses.get(r, "s/ data"), []).append(r)
+        m_r = meses.get(r, "s/ data")
+        if mes_premiado(m_r):
+            por_mes.setdefault(m_r, []).append(r)
     ordem_meses = sorted(por_mes, reverse=True)
     resumo_mes, detalhes, mes_json = [], [], []
     for k, mes in enumerate(ordem_meses):
@@ -402,7 +412,9 @@ def main():
     titulo("MELHOR DO MÊS")
     por_mes = defaultdict(list)
     for r in range(1, ultima + 1):
-        por_mes[meses.get(r, "sem-data")].append(r)
+        m_r = meses.get(r, "sem-data")
+        if mes_premiado(m_r):
+            por_mes[m_r].append(r)
     for mes in sorted(por_mes):
         rs = por_mes[mes]
         tab = sorted(((sum(pontos[a].get(r, 0) for r in rs), a) for a in nomes), reverse=True)
