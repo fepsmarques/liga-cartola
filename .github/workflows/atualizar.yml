@@ -1,16 +1,13 @@
 name: Atualizar liga
 
 on:
-  # Botão "Run workflow" na aba Actions (funciona pelo navegador do celular)
+  # Somente manual: botão "Run workflow" na aba Actions (funciona pelo navegador do celular)
   workflow_dispatch:
     inputs:
       final:
         description: "Temporada encerrada? (registra o patrimônio final)"
         type: boolean
         default: false
-  # Execução automática todo dia às 09h (horário de Brasília)
-  schedule:
-    - cron: "0 12 * * *"
 
 permissions:
   contents: write
