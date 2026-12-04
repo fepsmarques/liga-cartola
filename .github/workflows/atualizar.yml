@@ -1,13 +1,20 @@
 name: Atualizar liga
 
 on:
-  # Somente manual: botão "Run workflow" na aba Actions (funciona pelo navegador do celular)
+  # Manual: botão "Run workflow" na aba Actions (funciona pelo navegador do celular).
+  # Sempre atualiza tudo, mesmo com mercado fechado.
   workflow_dispatch:
     inputs:
       final:
         description: "Temporada encerrada? (registra o patrimônio final)"
         type: boolean
         default: false
+
+  # Automático, 1x por dia às 12h (horário de Brasília). O script confere o mercado
+  # antes: mercado fechado (rodada em andamento) ou sem novidade = não faz nada
+  # e não altera o site.
+  schedule:
+    - cron: "0 15 * * *"
 
 permissions:
   contents: write
@@ -30,7 +37,7 @@ jobs:
         run: pip install requests
 
       - name: Gerar páginas
-        run: python liga_cartola_v2.py ${{ inputs.final && '--final' || '' }}
+        run: python liga_cartola_v2.py ${{ github.event_name == 'schedule' && '--auto' || '' }} ${{ inputs.final && '--final' || '' }}
 
       - name: Salvar no repositório
         run: |
